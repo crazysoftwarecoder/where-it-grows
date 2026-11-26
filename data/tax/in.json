@@ -81,16 +81,34 @@
             "type": "flat",
             "rate": 0.0005
           },
-          "plain_english": "Buying units of an equity index fund or ETF on an Indian exchange attracts no securities transaction tax (STT applies on purchase only to individual shares). Discount brokers charge little or nothing for delivery trades, so we assume 0.05% for brokerage, exchange and GST charges combined.",
+          "plain_english": "Buying US-listed ETFs such as VOO or QQQ from India goes through the Liberalised Remittance Scheme and an overseas or international broker. No securities transaction tax applies because they are not traded on an Indian exchange. Brokerage and FX charges are assumed at about 0.05%.",
           "meta": {
             "source": "https://nsearchives.nseindia.com/content/circulars/FATAX73524.pdf",
             "source_title": "NSE circular NSE/FATAX/73524 (31 March 2026) — STT rate table from 1 April 2026: purchase of equity share 0.1%; no STT on purchase of equity-oriented fund units",
             "last_verified": "2026-10-12",
-            "note": "Assumption on brokerage. If the asset were individual listed shares rather than fund units, STT of 0.1% would apply on purchase."
+            "note": "Assumption on brokerage. 20% TCS on LRS remittances above INR 10 lakh is a refundable advance tax, a cash-flow item ignored here."
           }
         }
       ],
       "growth": [
+        {
+          "id": "us_dividend_withholding",
+          "label": "US withholding tax on ETF dividends (25%)",
+          "stage": "growth",
+          "category": "tax",
+          "base": "income",
+          "kind": {
+            "type": "flat",
+            "rate": 0.25
+          },
+          "plain_english": "VOO and QQQ are US funds, so the US withholds 25% of every dividend before it reaches you under the tax treaty (after you lodge a W-8BEN with your broker). Your home country credits it against the tax it charges on the same income, so it mostly shifts tax to the US rather than adding to it.",
+          "meta": {
+            "source": "https://www.irs.gov/businesses/international-businesses/india-tax-treaty-documents",
+            "source_title": "IRS — India tax treaty documents (Article 10(2)(b): 25% dividends for individuals; 15% only for companies owning 10%+)",
+            "last_verified": "2026-11-26",
+            "note": "Equities are modelled as US-listed ETFs VOO and QQQ (US-domiciled). US estate tax on US-situs assets above USD 60,000 at death is out of scope; there is no US-India estate tax treaty."
+          }
+        },
         {
           "id": "dividend_tax",
           "label": "Income tax on dividends and fund distributions at slab rates",
@@ -104,54 +122,62 @@
             },
             "stack_on_other_income": true
           },
-          "plain_english": "Since 2020 dividends are taxed in the investor's hands: they are added to your other income and taxed at your slab rate plus the 4% cess. There is no dividend allowance and no credit for tax the company paid.",
+          "plain_english": "Dividends from VOO and QQQ are added to your other income and taxed at your slab rate plus the 4% cess. The US withholds 25% first, which India credits against this bill (Form 67), so you only pay the difference.",
           "meta": {
             "source": "https://www.indiabudget.gov.in/budget2025-26/doc/memo.pdf",
             "source_title": "Income-tax Act section 56(2)(i) read with section 115BAC rates (Finance Bill 2025 memorandum)",
-            "last_verified": "2026-10-12",
-            "note": "10% TDS on dividends above INR 10,000 is a prepayment and ignored. Growth-option funds that accumulate rather than distribute would avoid this annual tax."
+            "last_verified": "2026-11-26",
+            "note": "10% TDS on dividends above INR 10,000 is a prepayment and ignored. Growth-option funds that accumulate rather than distribute would avoid this annual tax. FTC under Rule 128 via Form 67, limited to the lower of tax withheld and Indian tax on the income (https://www.incometaxindia.gov.in/w/rule-128-1). At low slabs the 25% US tax exceeds Indian tax and the excess is lost."
+          },
+          "modifiers": {
+            "foreign_tax_credit_rate": 0.25
           }
         }
       ],
       "egress": [
         {
-          "id": "stt_sale",
-          "label": "Securities transaction tax on sale of fund units",
-          "stage": "egress",
-          "category": "tax",
-          "base": "value",
-          "kind": {
-            "type": "flat",
-            "rate": 1e-05
-          },
-          "plain_english": "Selling units of an equity-oriented fund attracts securities transaction tax of 0.001% of the sale value, collected by the exchange or fund house. Paying STT is also what qualifies the gain for the concessional long-term rate.",
-          "meta": {
-            "source": "https://nsearchives.nseindia.com/content/circulars/FATAX73524.pdf",
-            "source_title": "NSE circular NSE/FATAX/73524 — STT on sale of a unit of an equity oriented fund 0.001% (seller); sale of equity share 0.1%",
-            "last_verified": "2026-10-12",
-            "note": "If the asset were individual listed shares the rate would be 0.1% of the sale value."
-          }
-        },
-        {
-          "id": "ltcg_equity",
-          "label": "Long-term capital gains tax 12.5% (+4% cess) above INR 1.25 lakh",
+          "id": "stcg_foreign_etf",
+          "label": "Short-term gain on foreign ETF (held under 24 months)",
           "stage": "egress",
           "category": "tax",
           "base": "gain",
           "kind": {
-            "type": "flat_above_allowance",
-            "rate": 0.13,
-            "allowance": 125000
+            "type": "schedule",
+            "schedule": {
+              "$ref": "income_tax"
+            },
+            "stack_on_other_income": true
           },
           "modifiers": {
-            "min_holding_years": 1
+            "applies_until_years": 2
           },
-          "plain_english": "Gains on equity funds held for more than 12 months are long-term and taxed at a flat 12.5% (13% with the 4% cess) on the part of the gain above INR 1.25 lakh in the year of sale. Gains on units held 12 months or less would instead be taxed at 20%.",
+          "plain_english": "US-listed ETFs are not listed in India, so they count as long-term only after 24 months. Sold sooner, the whole gain is added to your income and taxed at your slab rate plus cess.",
           "meta": {
-            "source": "https://www.indiabudget.gov.in/budget2024-25/doc/memo.pdf",
-            "source_title": "Finance (No. 2) Bill 2024 memorandum — section 112A LTCG 12.5% with INR 1.25 lakh exemption, 12-month holding period for listed securities, STCG 20% under section 111A (from 23 July 2024)",
-            "last_verified": "2026-10-12",
-            "note": "Rate = 12.5% × 1.04 cess = 13%. The 20% short-term rate is not modelled because the simulator's minimum horizon is one year; min_holding_years is informational. Surcharge ignored. Whole gain realised in one year; the INR 1.25 lakh exemption is applied once."
+            "source": "https://www.incometaxindia.gov.in/documents/d/guest/finance-bill-2024-highlights-pdf-3",
+            "source_title": "Income Tax Department — Finance (No. 2) Bill 2024 highlights (24-month holding period for unlisted/foreign securities; 12.5% LTCG without indexation)",
+            "last_verified": "2026-11-26",
+            "note": "Section 50AA (deemed short-term) no longer catches equity ETFs from 1 April 2025 (now only funds >65% in debt)."
+          }
+        },
+        {
+          "id": "ltcg_foreign_etf",
+          "label": "Long-term gain on foreign ETF (12.5% + cess)",
+          "stage": "egress",
+          "category": "tax",
+          "base": "gain",
+          "kind": {
+            "type": "flat",
+            "rate": 0.13
+          },
+          "modifiers": {
+            "applies_from_years": 2
+          },
+          "plain_english": "Held 24 months or more, the gain on VOO or QQQ is taxed at a flat 12.5% (13% with the 4% cess) with no indexation. The INR 1.25 lakh yearly exemption does not apply, because that is only for Indian listed shares and equity funds on which securities transaction tax was paid.",
+          "meta": {
+            "source": "https://www.incometaxindia.gov.in/documents/d/guest/finance-bill-2024-highlights-pdf-3",
+            "source_title": "Income Tax Department — Finance (No. 2) Bill 2024 highlights",
+            "last_verified": "2026-11-26",
+            "note": "Rate = 12.5% × 1.04 cess = 13%. Surcharge ignored. No foreign tax on the gain (the US does not tax non-residents' capital gains on portfolio shares). Income-tax Act 2025 renumbers the sections from 1 April 2026."
           }
         }
       ]

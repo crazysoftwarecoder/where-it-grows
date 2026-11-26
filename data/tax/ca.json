@@ -103,81 +103,45 @@
       "ingress": [],
       "growth": [
         {
-          "id": "eligible_dividend_tax",
-          "label": "Tax on eligible dividends (gross-up and dividend tax credit)",
+          "id": "us_dividend_withholding",
+          "label": "US withholding tax on ETF dividends (15%)",
+          "stage": "growth",
+          "category": "tax",
+          "base": "income",
+          "kind": {
+            "type": "flat",
+            "rate": 0.15
+          },
+          "plain_english": "VOO and QQQ are US funds, so the US withholds 15% of every dividend before it reaches you under the tax treaty (after you lodge a W-8BEN with your broker). Your home country credits it against the tax it charges on the same income, so it mostly shifts tax to the US rather than adding to it.",
+          "meta": {
+            "source": "https://www.irs.gov/businesses/international-businesses/canada-tax-treaty-documents",
+            "source_title": "IRS — Canada tax treaty documents (Article X: 15% portfolio dividends)",
+            "last_verified": "2026-11-26",
+            "note": "Equities are modelled as US-listed ETFs VOO and QQQ (US-domiciled). US estate tax on US-situs assets above USD 60,000 at death is out of scope; the US-Canada treaty (Art. XXIX B) gives a prorated unified credit."
+          }
+        },
+        {
+          "id": "foreign_dividend_tax",
+          "label": "Income tax on US ETF dividends",
           "stage": "growth",
           "category": "tax",
           "base": "income",
           "kind": {
             "type": "schedule",
             "schedule": {
-              "brackets": [
-                {
-                  "from": 0,
-                  "to": 58523,
-                  "rate": 0
-                },
-                {
-                  "from": 58523,
-                  "to": 94901,
-                  "rate": 0.0639
-                },
-                {
-                  "from": 94901,
-                  "to": 107785,
-                  "rate": 0.0892
-                },
-                {
-                  "from": 107785,
-                  "to": 111810,
-                  "rate": 0.1224
-                },
-                {
-                  "from": 111810,
-                  "to": 117045,
-                  "rate": 0.1779
-                },
-                {
-                  "from": 117045,
-                  "to": 150000,
-                  "rate": 0.2538
-                },
-                {
-                  "from": 150000,
-                  "to": 181440,
-                  "rate": 0.2753
-                },
-                {
-                  "from": 181440,
-                  "to": 220000,
-                  "rate": 0.3167
-                },
-                {
-                  "from": 220000,
-                  "to": 258482,
-                  "rate": 0.3382
-                },
-                {
-                  "from": 258482,
-                  "to": null,
-                  "rate": 0.3934
-                }
-              ],
-              "meta": {
-                "source": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-d1/5000-d1-25e.pdf",
-                "source_title": "CRA Federal Worksheet line 40425 — federal dividend tax credit 15.0198% of the taxable (grossed-up) amount of eligible dividends; Ontario Worksheet ON428 line 61520 — Ontario credit 10% (https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-d/5006-d-25e.pdf)",
-                "last_verified": "2026-10-12",
-                "note": "Effective rate per bracket = 1.38 × combined ordinary marginal rate − 1.38 × (15.0198% + 10%) = 1.38 × rate − 34.53%. Top bracket: 1.38 × 53.53% − 34.53% = 39.34%, matching published 2026 Ontario tables. The Ontario credit is applied after surtax, which is why the surtax multiplies the Ontario rate but not the credit."
-              }
+              "$ref": "income_tax"
             },
             "stack_on_other_income": true
           },
-          "plain_english": "Canadian dividends are 'grossed up' by 38% and taxed at your marginal rate, then a dividend tax credit (15.02% federal plus 10% Ontario of the grossed-up amount) is subtracted to reflect the corporate tax already paid. The net effect is a much lower rate than on salary: close to zero below about CAD 58,000 of income, rising to 39.34% in the top bracket.",
+          "modifiers": {
+            "foreign_tax_credit_rate": 0.15
+          },
+          "plain_english": "Dividends from US-listed ETFs such as VOO and QQQ are foreign income, not Canadian dividends, so there is no gross-up and no dividend tax credit. They are added to your income and taxed at your full combined federal and Ontario rate, less a foreign tax credit for the 15% the US withheld.",
           "meta": {
-            "source": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-40425-federal-dividend-tax-credit.html",
-            "source_title": "CRA — Line 40425 federal dividend tax credit",
-            "last_verified": "2026-10-12",
-            "note": "Simplifications: (1) brackets are keyed on the cash dividend, not the 1.38× grossed-up amount, so a large dividend crosses brackets slightly later than it should; (2) the negative effective rate below ≈ CAD 58,523 (credit exceeds tax, which can offset tax on other income) is clamped to 0%; (3) all fund distributions assumed to be eligible Canadian dividends — a global index fund would pay foreign dividends taxed at full marginal rates."
+            "source": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-12100-interest-other-investment-income.html",
+            "source_title": "CRA — Line 12100: foreign dividends are reported gross and do not qualify for the dividend tax credit; claim a foreign tax credit on line 40500",
+            "last_verified": "2026-11-26",
+            "note": "Ontario foreign tax credit assumed to absorb any residue, so the credit is taken once on the combined schedule. Holding US ETFs in an RRSP avoids the US withholding under the treaty; RRSP/TFSA not modelled."
           }
         }
       ],

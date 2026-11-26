@@ -78,6 +78,24 @@
       "ingress": [],
       "growth": [
         {
+          "id": "us_dividend_withholding",
+          "label": "US withholding tax on ETF dividends (15%)",
+          "stage": "growth",
+          "category": "tax",
+          "base": "income",
+          "kind": {
+            "type": "flat",
+            "rate": 0.15
+          },
+          "plain_english": "VOO and QQQ are US funds, so the US withholds 15% of every dividend before it reaches you under the tax treaty (after you lodge a W-8BEN with your broker). Your home country credits it against the tax it charges on the same income, so it mostly shifts tax to the US rather than adding to it.",
+          "meta": {
+            "source": "https://www.irs.gov/businesses/international-businesses/norway-tax-treaty-documents",
+            "source_title": "IRS — Norway tax treaty documents (Article 8: 15% dividends)",
+            "last_verified": "2026-11-26",
+            "note": "Equities are modelled as US-listed ETFs VOO and QQQ (US-domiciled). US estate tax on US-situs assets above USD 60,000 at death is out of scope; there is no US-Norway estate tax treaty."
+          }
+        },
+        {
           "id": "dividend_tax",
           "label": "Tax on fund distributions (22% × 1.72 = 37.84%)",
           "stage": "growth",
@@ -87,12 +105,15 @@
             "type": "flat",
             "rate": 0.3784
           },
-          "plain_english": "Dividends and fund distributions are grossed up by a factor of 1.72 and then taxed at the 22% general rate, so the effective rate is 37.84% whatever your salary. Norway has no stamp duty or transaction tax when you buy, so the first charge arrives with the first distribution.",
+          "plain_english": "Dividends and fund distributions are grossed up by a factor of 1.72 and then taxed at the 22% general rate, so the effective rate is 37.84% whatever your salary. Norway has no stamp duty or transaction tax when you buy, so the first charge arrives with the first distribution. The 15% US tax withheld from VOO and QQQ dividends is credited against it.",
           "meta": {
             "source": "https://www.skatteetaten.no/satser/faktor-for-oppjustering-av-gevinsttap-eller-utbytte-pa-aksjer/",
             "source_title": "Skatteetaten — Faktor for oppjustering av gevinst, tap eller utbytte på aksjer: 1.72 for 2026, i.e. 37.84% on dividends and gains",
-            "last_verified": "2026-10-20",
-            "note": "The shielding deduction (skjermingsfradrag, a risk-free return on the cost base that is tax-free; 3.6% for 2025) is not applied to distributions here. Its lifetime value is approximated at exit by indexing the cost base, see cgt_shares. Aksjesparekonto deferral and the NOK 1,000-style allowances do not exist for this income."
+            "last_verified": "2026-11-26",
+            "note": "The shielding deduction (skjermingsfradrag, a risk-free return on the cost base that is tax-free; 3.6% for 2025) is not applied to distributions here. Its lifetime value is approximated at exit by indexing the cost base, see cgt_shares. Aksjesparekonto deferral and the NOK 1,000-style allowances do not exist for this income. VOO/QQQ are >80% equity, so taxed fully as share income (sktl. § 10-20); if treated as foreign shares instead the result is the same. Not eligible for aksjesparekonto (non-EEA). Credit (kreditfradrag, sktl. ch. 16) for 15% US withholding."
+          },
+          "modifiers": {
+            "foreign_tax_credit_rate": 0.15
           }
         },
         {

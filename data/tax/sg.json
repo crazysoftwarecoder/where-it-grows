@@ -137,7 +137,26 @@
           }
         }
       ],
-      "growth": [],
+      "growth": [
+        {
+          "id": "us_dividend_withholding",
+          "label": "US withholding tax on ETF dividends (30%)",
+          "stage": "growth",
+          "category": "tax",
+          "base": "income",
+          "kind": {
+            "type": "flat",
+            "rate": 0.3
+          },
+          "plain_english": "VOO and QQQ are US funds, so the US withholds 30% of every dividend before it reaches you, the full non-treaty rate, because there is no US income tax treaty. There is no local income tax to credit it against, so this is a final cost.",
+          "meta": {
+            "source": "https://www.irs.gov/individuals/international-taxpayers/nonresident-aliens",
+            "source_title": "IRS — Nonresident aliens: US-source dividends withheld at 30% unless a treaty reduces it (Singapore has no US income tax treaty: https://www.irs.gov/businesses/international-businesses/united-states-income-tax-treaties-a-to-z)",
+            "last_verified": "2026-11-26",
+            "note": "Equities are modelled as US-listed ETFs VOO and QQQ (US-domiciled). US estate tax on US-situs assets above USD 60,000 at death is out of scope; there is no US-Singapore estate tax treaty."
+          }
+        }
+      ],
       "egress": []
     },
     "property": {

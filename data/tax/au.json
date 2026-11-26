@@ -135,7 +135,7 @@
             "type": "flat",
             "rate": 0.001
           },
-          "plain_english": "There is no stamp duty on ASX-listed shares or ETFs. A typical online broker charges about 0.1% to buy, which we treat as a cost rather than a tax.",
+          "plain_english": "There is no stamp duty on buying shares or ETFs. A typical online broker charges about 0.1% to buy US-listed ETFs such as VOO or QQQ, which we treat as a cost rather than a tax.",
           "meta": {
             "source": "https://www.asx.com.au/investors/investment-tools-and-resources/fees-and-charges",
             "source_title": "ASX — Fees and charges (brokerage is set by the broker; 0.1% assumed)",
@@ -146,8 +146,26 @@
       ],
       "growth": [
         {
-          "id": "dividend_tax_franked",
-          "label": "Income tax on dividends (with franking credits)",
+          "id": "us_dividend_withholding",
+          "label": "US withholding tax on ETF dividends (15%)",
+          "stage": "growth",
+          "category": "tax",
+          "base": "income",
+          "kind": {
+            "type": "flat",
+            "rate": 0.15
+          },
+          "plain_english": "VOO and QQQ are US funds, so the US withholds 15% of every dividend before it reaches you under the tax treaty (after you lodge a W-8BEN with your broker). Your home country credits it against the tax it charges on the same income, so it mostly shifts tax to the US rather than adding to it.",
+          "meta": {
+            "source": "https://www.irs.gov/businesses/international-businesses/australia-tax-treaty-documents",
+            "source_title": "IRS — Australia tax treaty documents (Article 10: 15% portfolio dividends)",
+            "last_verified": "2026-11-26",
+            "note": "Equities are modelled as US-listed ETFs VOO and QQQ (US-domiciled). US estate tax on US-situs assets above USD 60,000 at death is out of scope. AU-US estate tax treaty gives partial relief."
+          }
+        },
+        {
+          "id": "dividend_tax_foreign",
+          "label": "Income tax on US ETF dividends",
           "stage": "growth",
           "category": "tax",
           "base": "income",
@@ -159,14 +177,14 @@
             "stack_on_other_income": true
           },
           "modifiers": {
-            "imputation_credit_rate": 0.3
+            "foreign_tax_credit_rate": 0.15
           },
-          "plain_english": "Dividends are added to your other income and taxed at your marginal rate. Franked dividends come with a credit for the 30% company tax already paid, which is subtracted from your bill (and refunded if it exceeds it). Roughly 70% of ASX dividends are franked.",
+          "plain_english": "Dividends from US-listed ETFs such as VOO and QQQ are foreign income: added to your other income and taxed at your marginal rate, with no franking credits. The 15% US tax already withheld comes off your bill as a foreign income tax offset.",
           "meta": {
-            "source": "https://www.ato.gov.au/individuals-and-families/investments-and-assets/investing-in-shares/dividends-and-franking-credits",
-            "source_title": "ATO — Dividends and franking credits",
-            "last_verified": "2026-10-12",
-            "note": "Franked fraction defaults to assumptions.equities.franked_fraction (0.7)."
+            "source": "https://www.ato.gov.au/forms-and-instructions/foreign-income-tax-offset-rules-guide-2026/when-a-fito-applies",
+            "source_title": "ATO — Foreign income tax offset rules guide 2026: when a FITO applies",
+            "last_verified": "2026-11-26",
+            "note": "Offset capped at the Australian tax on that income (always above 15% here except below the tax-free threshold). Medicare levy applies separately. CGT 50% discount applies to ETF units as to any CGT asset."
           }
         }
       ],

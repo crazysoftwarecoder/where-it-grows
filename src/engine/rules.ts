@@ -59,6 +59,7 @@ export function applyRule(rule: Rule, ctx: RuleContext): TaxEvent | null {
   if (m.applies_if_other_income_above !== undefined && ctx.otherIncome <= m.applies_if_other_income_above) return null;
   if (m.exempt_after_years !== undefined && ctx.holdingYears >= m.exempt_after_years) return null;
   if (m.applies_until_years !== undefined && ctx.holdingYears >= m.applies_until_years) return null;
+  if (m.applies_from_years !== undefined && ctx.holdingYears < m.applies_from_years) return null;
 
   if (ctx.eventDate) {
     if (m.effective_from !== undefined && ctx.eventDate < m.effective_from) return null;
@@ -123,6 +124,9 @@ export function applyRule(rule: Rule, ctx: RuleContext): TaxEvent | null {
       break;
   }
   amount -= credit;
+  if (m.foreign_tax_credit_rate !== undefined && m.foreign_tax_credit_rate > 0) {
+    amount -= Math.min(Math.max(0, amount), ctx.bases.income * m.foreign_tax_credit_rate);
+  }
   if (m.minimum_rate !== undefined && heldLongEnough) amount = Math.max(amount, taxable * m.minimum_rate);
 
   return {

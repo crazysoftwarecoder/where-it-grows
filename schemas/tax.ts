@@ -69,6 +69,8 @@ export const ModifiersSchema = z.object({
   min_holding_years: z.number().min(0).optional(),
   /** The rule does not apply at all once the holding period is at least this many years. */
   exempt_after_years: z.number().min(0).optional(),
+  /** The rule applies only once the holding period is at least this many years (e.g. a long-term rate). */
+  applies_from_years: z.number().min(0).optional(),
   /** The rule applies only while the holding period is below this many years (e.g. short-term rate). */
   applies_until_years: z.number().min(0).optional(),
   /** Imputation (franking) credit rate: gross up franked income, tax it, then credit the gross-up. */
@@ -94,6 +96,11 @@ export const ModifiersSchema = z.object({
    * (California Proposition 13). Applies to base 'principal' or 'value'.
    */
   assessed_growth_cap: z.number().min(0).max(1).optional(),
+  /**
+   * Foreign tax credit: subtract foreign tax withheld at this rate on the year's gross 'income' base (e.g. 15% US
+   * dividend withholding), capped at this rule's tax. Unused credit is neither refunded nor carried forward.
+   */
+  foreign_tax_credit_rate: z.number().min(0).max(1).optional(),
   /** Floor on the tax as a share of the taxable amount (e.g. AU 30% minimum tax on capital gains). */
   minimum_rate: z.number().min(0).max(1).optional(),
 });

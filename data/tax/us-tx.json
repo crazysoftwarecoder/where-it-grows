@@ -2,7 +2,7 @@
   "country": "us-tx",
   "currency": "USD",
   "tax_year": "2026",
-  "jurisdiction_note": "USA (Texas) — federal only (no state income tax), Harris County/Houston property tax. US resident individual filing as single, living in the City of Houston (Harris County, Houston ISD). Texas has no state income tax and no real-estate transfer tax.",
+  "jurisdiction_note": "USA (Texas) — federal only (no state income tax), Harris County/Houston property tax. US resident individual filing as single, living in the City of Houston (Harris County, Houston ISD). Texas has no state income tax and no real-estate transfer tax. Equities are modelled as US-listed ETFs VOO and QQQ; their dividends are treated as qualified.",
   "meta": {
     "source": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
     "source_title": "IRS Rev. Proc. 2025-32 — 2026 inflation adjustments (tables 3 and section 3.03)",

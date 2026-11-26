@@ -102,6 +102,24 @@
       ],
       "growth": [
         {
+          "id": "us_dividend_withholding",
+          "label": "US withholding tax on ETF dividends (15%)",
+          "stage": "growth",
+          "category": "tax",
+          "base": "income",
+          "kind": {
+            "type": "flat",
+            "rate": 0.15
+          },
+          "plain_english": "VOO and QQQ are US funds, so the US withholds 15% of every dividend before it reaches you under the tax treaty (after you lodge a W-8BEN with your broker). Your home country credits it against the tax it charges on the same income, so it mostly shifts tax to the US rather than adding to it.",
+          "meta": {
+            "source": "https://www.irs.gov/businesses/international-businesses/germany-tax-treaty-documents",
+            "source_title": "IRS — Germany tax treaty documents (Article 10: 15% portfolio dividends)",
+            "last_verified": "2026-11-26",
+            "note": "Equities are modelled as US-listed ETFs VOO and QQQ (US-domiciled). US estate tax on US-situs assets above USD 60,000 at death is out of scope; the US-German estate tax treaty gives partial relief."
+          }
+        },
+        {
           "id": "abgeltungsteuer_dividends",
           "label": "Abgeltungsteuer on fund distributions (26.375%, after EUR 1,000 allowance and 30% Teilfreistellung)",
           "stage": "growth",
@@ -113,14 +131,15 @@
             "allowance": 1000
           },
           "modifiers": {
-            "taxable_fraction": 0.7
+            "taxable_fraction": 0.7,
+            "foreign_tax_credit_rate": 0.15
           },
-          "plain_english": "Investment income in Germany is taxed at a flat 25% plus the 5.5% solidarity surcharge on that tax, so 26.375% in total, regardless of your salary. For an equity fund only 70% of distributions are taxable (the Teilfreistellung), and the first EUR 1,000 a year of investment income (Sparer-Pauschbetrag) is tax-free.",
+          "plain_english": "Investment income in Germany is taxed at a flat 25% plus the 5.5% solidarity surcharge on that tax, so 26.375% in total, regardless of your salary. For an equity fund only 70% of distributions are taxable (the Teilfreistellung), and the first EUR 1,000 a year of investment income (Sparer-Pauschbetrag) is tax-free. The 15% US tax withheld from VOO and QQQ distributions is credited against this tax.",
           "meta": {
             "source": "https://www.gesetze-im-internet.de/estg/__32d.html",
             "source_title": "§ 32d EStG (25% flat rate), § 20 Abs. 9 EStG (Sparer-Pauschbetrag EUR 1,000), § 20 InvStG (30% Teilfreistellung for Aktienfonds)",
-            "last_verified": "2026-10-12",
-            "note": "Solidaritätszuschlag 5.5% folded into the rate (0.25 × 1.055 = 0.26375). Church tax ignored. Vorabpauschale (annual deemed minimum distribution) ignored. Option to be assessed at marginal rates if lower (Günstigerprüfung) ignored. Teilfreistellung cited: https://www.gesetze-im-internet.de/invstg_2018/__20.html"
+            "last_verified": "2026-11-26",
+            "note": "Solidaritätszuschlag 5.5% folded into the rate (0.25 × 1.055 = 0.26375). Church tax ignored. Vorabpauschale (annual deemed minimum distribution) ignored. Option to be assessed at marginal rates if lower (Günstigerprüfung) ignored. Teilfreistellung cited: https://www.gesetze-im-internet.de/invstg_2018/__20.html VOO/QQQ are >50% equity, so Aktienfonds under § 2(6) InvStG; German banks often lack the data and withhold without Teilfreistellung, which the investor reclaims in Anlage KAP-INV. US withholding on the fund's own distribution is creditable under § 32d(5) EStG, capped at 25% of the post-Teilfreistellung amount (BMF 21.05.2019 Rz. 2.45; https://www.bzst.de/SharedDocs/BMF/DE/Downloads/bmf_schreiben_20190521_InvStG_18_anwendungsfragen.pdf). Vorabpauschale: Basiszins 3.20% for 2026 (base return 2.24%) slightly exceeds a 2% yield; the small top-up is ignored."
           }
         }
       ],

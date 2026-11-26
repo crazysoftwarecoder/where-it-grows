@@ -81,6 +81,24 @@
       ],
       "growth": [
         {
+          "id": "us_dividend_withholding",
+          "label": "US withholding tax on ETF dividends (15%)",
+          "stage": "growth",
+          "category": "tax",
+          "base": "income",
+          "kind": {
+            "type": "flat",
+            "rate": 0.15
+          },
+          "plain_english": "VOO and QQQ are US funds, so the US withholds 15% of every dividend before it reaches you under the tax treaty (after you lodge a W-8BEN with your broker). Your home country credits it against the tax it charges on the same income, so it mostly shifts tax to the US rather than adding to it.",
+          "meta": {
+            "source": "https://www.irs.gov/pub/irs-trty/newzld.pdf",
+            "source_title": "US-NZ Income Tax Convention 1982, Article 10 (dividends: 15% of the gross amount)",
+            "last_verified": "2026-11-26",
+            "note": "Equities are modelled as US-listed ETFs VOO and QQQ (US-domiciled). US estate tax on US-situs assets above USD 60,000 at death is out of scope; there is no US-NZ estate tax treaty."
+          }
+        },
+        {
           "id": "fif_fair_dividend_rate",
           "label": "FIF income tax on US ETFs (fair dividend rate, 5%)",
           "stage": "growth",
@@ -94,14 +112,15 @@
             "stack_on_other_income": true
           },
           "modifiers": {
-            "taxable_fraction": 0.05
+            "taxable_fraction": 0.05,
+            "foreign_tax_credit_rate": 0.15
           },
-          "plain_english": "US-listed ETFs such as VOO and QQQ are foreign investment funds. Once they cost more than NZD 50,000 in total, each year you are taxed as if you earned 5% of their value on 1 April, at your marginal rate, whatever the fund actually paid or gained. The real dividends are not taxed again, and the 15% US tax withheld from them is credited against this bill, so it does not add to the total.",
+          "plain_english": "US-listed ETFs such as VOO and QQQ are foreign investment funds. Once they cost more than NZD 50,000 in total, each year you are taxed as if you earned 5% of their value on 1 April, at your marginal rate, whatever the fund actually paid or gained. The real dividends are not taxed again, and the 15% US tax withheld from them is credited against this bill.",
           "meta": {
             "source": "https://www.ird.govt.nz/-/media/project/ir/home/documents/forms-and-guides/ir400---ir499/ir461/ir461.pdf",
             "source_title": "IRD — Guide to foreign investment funds IR461 (April 2026): FDR taxes 5% of opening market value; dividends and capital gains not taxed separately; FTC limited to NZ tax on the FIF income",
             "last_verified": "2026-11-26",
-            "note": "Simplifications: (1) The NZD 50,000 de minimis is not tested; at the default USD 100,000 (about NZD 178,000) it is exceeded. (2) US dividend withholding is 15% under Article 10 of the US-NZ treaty (https://www.irs.gov/pub/irs-trty/newzld.pdf, W-8BEN on file). It is not shown separately because the credit (subpart LJ) fully absorbs it while 5% x marginal rate exceeds 15% x yield, true for any yield below 3.5%. (3) Individuals may use the comparative value method in a year when it gives less (total return below 5%); with the default 9% return FDR is lower, so CV is not modelled. (4) Quick-sale adjustment in the sale year not modelled. (5) US estate tax on US-situs assets above USD 60,000 at death (no US-NZ estate treaty) is out of scope."
+            "note": "Simplifications: (1) The NZD 50,000 de minimis is not tested; at the default USD 100,000 (about NZD 178,000) it is exceeded. (2) US dividend withholding is 15% under Article 10 of the US-NZ treaty (https://www.irs.gov/pub/irs-trty/newzld.pdf, W-8BEN on file). It is credited against the FIF tax (subpart LJ: limited to NZ tax on the FIF income, no refund or carry-forward). (3) Individuals may use the comparative value method in a year when it gives less (total return below 5%); with the default 9% return FDR is lower, so CV is not modelled. (4) Quick-sale adjustment in the sale year not modelled. (5) US estate tax on US-situs assets above USD 60,000 at death (no US-NZ estate treaty) is out of scope."
           }
         }
       ],

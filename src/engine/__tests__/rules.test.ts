@@ -107,6 +107,22 @@ describe('applyRule', () => {
     const lo = applyRule(r, ctx({ otherIncome: 0, bases: { principal: 0, value: 0, net_value: 0, land_value: 0, income: 10_000, gain: 0, loan: 0 } }))!;
     expect(lo.amount).toBeLessThan(0);
   });
+  it('foreign_tax_credit_rate: credits withholding on gross income, capped at the tax, never refunded', () => {
+    // 20k income at 30% marginal = 6000 tax, minus 15% of 20k = 3000 credit.
+    const r = rule({ kind: { type: 'schedule', schedule: { $ref: 'income_tax' }, stack_on_other_income: true }, modifiers: { foreign_tax_credit_rate: 0.15 } });
+    expect(applyRule(r, ctx({ otherIncome: 60_000 }))!.amount).toBeCloseTo(6000 - 3000, 6);
+    // Flat 10% tax (2000) is below the 3000 credit: capped at zero, no refund.
+    const flat = rule({ kind: { type: 'flat', rate: 0.1 }, modifiers: { foreign_tax_credit_rate: 0.15 } });
+    expect(applyRule(flat, ctx())!.amount).toBe(0);
+    // On a value base (NZ FIF), the credit still uses the income base: 5% of 1m at 30% = 15000 - 3000.
+    const fif = rule({ base: 'value', kind: { type: 'flat', rate: 0.3 }, modifiers: { taxable_fraction: 0.05, foreign_tax_credit_rate: 0.15 } });
+    expect(applyRule(fif, ctx())!.amount).toBeCloseTo(15000 - 3000, 6);
+  });
+  it('applies_from_years: rule only applies once held long enough', () => {
+    const r = rule({ modifiers: { applies_from_years: 2 } });
+    expect(applyRule(r, ctx({ holdingYears: 1 }))).toBeNull();
+    expect(applyRule(r, ctx({ holdingYears: 2 }))!.amount).toBeCloseTo(2000, 6);
+  });
   it('taxable_fraction scales the base', () => {
     const ev = applyRule(rule({ kind: { type: 'flat', rate: 0.1 }, modifiers: { taxable_fraction: 0.7 } }), ctx())!;
     expect(ev.amount).toBeCloseTo(20_000 * 0.7 * 0.1, 6);

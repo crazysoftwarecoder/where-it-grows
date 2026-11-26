@@ -131,12 +131,12 @@
             "type": "flat",
             "rate": 0.0015
           },
-          "plain_english": "Switzerland charges a federal stamp duty every time securities are bought or sold through a Swiss bank or broker: 0.15% for Swiss securities and 0.30% for foreign ones. We assume a Swiss-domiciled index fund, so 0.15% of the purchase.",
+          "plain_english": "Switzerland charges a federal stamp duty every time securities are bought or sold through a Swiss bank or broker: 0.15% for Swiss securities and 0.30% for foreign ones. VOO and QQQ are foreign securities. The broker owes half the 0.30% duty for each private client, which it passes on, so you pay 0.15% of the trade.",
           "meta": {
             "source": "https://www.estv.admin.ch/de/umsatzabgabe-kurz-erklaert",
-            "source_title": "ESTV — Umsatzabgabe kurz erklärt (1.5‰ inländische, 3.0‰ ausländische Wertpapiere)",
-            "last_verified": "2026-10-12",
-            "note": "A foreign-domiciled ETF would pay 0.30%. Swiss-domiciled fund units are themselves exempt from Umsatzabgabe on issue; the 0.15% is a conservative simplification covering secondary-market purchase."
+            "source_title": "ESTV — Umsatzabgabe kurz erklärt (3.0‰ for foreign securities; half-levy per non-dealer counterparty)",
+            "last_verified": "2026-11-26",
+            "note": "Foreign securities (VOO, QQQ): 0.30% rate, half charged per private-client side = 0.15%."
           }
         },
         {
@@ -160,6 +160,24 @@
       ],
       "growth": [
         {
+          "id": "us_dividend_withholding",
+          "label": "US withholding tax on ETF dividends (15%)",
+          "stage": "growth",
+          "category": "tax",
+          "base": "income",
+          "kind": {
+            "type": "flat",
+            "rate": 0.15
+          },
+          "plain_english": "VOO and QQQ are US funds, so the US withholds 15% of every dividend before it reaches you under the tax treaty (after you lodge a W-8BEN with your broker). Your home country credits it against the tax it charges on the same income, so it mostly shifts tax to the US rather than adding to it.",
+          "meta": {
+            "source": "https://www.irs.gov/businesses/international-businesses/switzerland-tax-treaty-documents",
+            "source_title": "IRS — Switzerland tax treaty documents (Article 10: 15% portfolio dividends)",
+            "last_verified": "2026-11-26",
+            "note": "Equities are modelled as US-listed ETFs VOO and QQQ (US-domiciled). US estate tax on US-situs assets above USD 60,000 at death is out of scope; the US-Swiss estate tax treaty gives partial relief."
+          }
+        },
+        {
           "id": "dividend_income_tax",
           "label": "Income tax on dividends (federal + cantonal + communal)",
           "stage": "growth",
@@ -172,12 +190,15 @@
             },
             "stack_on_other_income": true
           },
-          "plain_english": "Dividends and fund distributions are ordinary income in Switzerland, added to your salary and taxed at your marginal federal, cantonal and communal rate. There is no dividend allowance or imputation credit for a portfolio investor.",
+          "plain_english": "Dividends and fund distributions are ordinary income in Switzerland, added to your salary and taxed at your marginal federal, cantonal and communal rate. There is no dividend allowance or imputation credit for a portfolio investor. The 15% US tax withheld from VOO and QQQ dividends is credited back via form DA-1.",
           "meta": {
             "source": "https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de",
             "source_title": "DBG Art. 20 Abs. 1 lit. c — Erträge aus beweglichem Vermögen; § 20 StG ZH",
-            "last_verified": "2026-10-12",
-            "note": "Partial taxation (Teilbesteuerung, 70% federal / 50% Zurich) applies only to qualified holdings of at least 10% of a company and is not applicable to an index fund. 35% Verrechnungssteuer withheld on Swiss dividends is fully refundable to residents and ignored."
+            "last_verified": "2026-11-26",
+            "note": "Partial taxation (Teilbesteuerung, 70% federal / 50% Zurich) applies only to qualified holdings of at least 10% of a company and is not applicable to an index fund. 35% Verrechnungssteuer withheld on Swiss dividends is fully refundable to residents and ignored. DA-1 flat-rate credit for 15% US withholding, limited to Swiss tax on that income (https://zg.ch/fr/steuern-finanzen/steuern/verrechnungssteuer/anrechnung-auslaendischer-quellensteuern). Verrechnungssteuer does not apply to US dividends."
+          },
+          "modifiers": {
+            "foreign_tax_credit_rate": 0.15
           }
         },
         {
@@ -258,9 +279,9 @@
           "plain_english": "The same 0.15% federal stamp duty applies when you sell the fund through a Swiss broker. Capital gains themselves are tax-free for a private investor, so this is the only tax at exit.",
           "meta": {
             "source": "https://www.estv.admin.ch/de/umsatzabgabe-kurz-erklaert",
-            "source_title": "ESTV — Umsatzabgabe kurz erklärt",
-            "last_verified": "2026-10-12",
-            "note": "Private capital gains on movable assets are exempt under DBG Art. 16 Abs. 3 and § 16 Abs. 3 StG ZH, so no capital gains rule is listed. Professional securities dealer status (gewerbsmässiger Wertschriftenhandel) is assumed not to apply."
+            "source_title": "ESTV — Umsatzabgabe kurz erklärt (3.0‰ for foreign securities; half-levy per non-dealer counterparty)",
+            "last_verified": "2026-11-26",
+            "note": "Foreign securities (VOO, QQQ): 0.30% rate, half charged per private-client side = 0.15%."
           }
         }
       ]

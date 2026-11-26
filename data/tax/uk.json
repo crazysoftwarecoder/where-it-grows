@@ -71,7 +71,7 @@
             "type": "flat",
             "rate": 0
           },
-          "plain_english": "Buying shares in a UK company electronically costs 0.5% Stamp Duty Reserve Tax. An index fund bought as an OEIC or unit trust from the manager, or as an ETF domiciled outside the UK (most are Irish), is outside the charge, so we show it at 0%. If you instead bought UK-listed shares or investment trusts directly you would pay 0.5% up front.",
+          "plain_english": "Buying shares in a UK company costs 0.5% Stamp Duty Reserve Tax, but US-listed ETFs such as VOO and QQQ are not UK securities, so no SDRT applies. Platform dealing and currency-conversion fees are ignored.",
           "meta": {
             "source": "https://www.gov.uk/tax-buy-shares",
             "source_title": "GOV.UK — Tax when you buy shares (0.5% SDRT; OEIC/unit trust purchases from the manager exempt; non-UK companies outside the charge per STSM031090)",
@@ -81,6 +81,24 @@
         }
       ],
       "growth": [
+        {
+          "id": "us_dividend_withholding",
+          "label": "US withholding tax on ETF dividends (15%)",
+          "stage": "growth",
+          "category": "tax",
+          "base": "income",
+          "kind": {
+            "type": "flat",
+            "rate": 0.15
+          },
+          "plain_english": "VOO and QQQ are US funds, so the US withholds 15% of every dividend before it reaches you under the tax treaty (after you lodge a W-8BEN with your broker). Your home country credits it against the tax it charges on the same income, so it mostly shifts tax to the US rather than adding to it.",
+          "meta": {
+            "source": "https://www.irs.gov/businesses/international-businesses/united-kingdom-uk-tax-treaty-documents",
+            "source_title": "IRS — United Kingdom tax treaty documents (Article 10: 15% portfolio dividends)",
+            "last_verified": "2026-11-26",
+            "note": "Equities are modelled as US-listed ETFs VOO and QQQ (US-domiciled). US estate tax on US-situs assets above USD 60,000 at death is out of scope; the US-UK estate tax treaty gives partial relief."
+          }
+        },
         {
           "id": "dividend_tax",
           "label": "Dividend tax (10.75% / 35.75% / 39.35%)",
@@ -121,12 +139,15 @@
             },
             "stack_on_other_income": true
           },
-          "plain_english": "Dividends are taxed at their own rates, which depend on which income tax band they fall into once stacked on top of your salary: 10.75% in the basic band, 35.75% in the higher band and 39.35% above GBP 125,140. The first GBP 500 of dividends each year is tax-free.",
+          "plain_english": "Distributions from US equity ETFs such as VOO and QQQ are taxed as dividends at their own rates, which depend on which income tax band they fall into once stacked on top of your salary: 10.75% in the basic band, 35.75% in the higher band and 39.35% above GBP 125,140. The first GBP 500 of dividends each year is tax-free. The 15% US tax withheld is credited against this bill.",
           "meta": {
             "source": "https://www.gov.uk/tax-on-dividends",
             "source_title": "GOV.UK — Tax on dividends",
-            "last_verified": "2026-10-12",
-            "note": "The GBP 500 dividend allowance is ignored (worth at most ~GBP 200 a year on this scale). Unused personal allowance can shelter dividends: modelled via the 0% band. The personal-allowance taper on dividend income between GBP 100k and 125k is ignored."
+            "last_verified": "2026-11-26",
+            "note": "The GBP 500 dividend allowance is ignored (worth at most ~GBP 200 a year on this scale). Unused personal allowance can shelter dividends: modelled via the 0% band. The personal-allowance taper on dividend income between GBP 100k and 125k is ignored. US ETF distributions are dividends because VOO and QQQ are equity (not bond) funds (HMRC IFM13320). Foreign Tax Credit Relief for 15% US withholding (UK-US treaty Art. 10): https://www.gov.uk/tax-foreign-income/taxed-twice. Excess reportable income (reporting-fund income above distributions) is ignored."
+          },
+          "modifiers": {
+            "foreign_tax_credit_rate": 0.15
           }
         }
       ],
@@ -161,12 +182,12 @@
             },
             "stack_on_other_income": true
           },
-          "plain_english": "When you sell fund units, the gain is stacked on top of your income for the year. Any part that fits inside the basic rate band is taxed at 18%; the rest at 24%. The first GBP 3,000 of gains each year is exempt. No indexation or holding-period discount applies.",
+          "plain_english": "VOO and QQQ are HMRC 'reporting funds', so when you sell, the gain is a capital gain rather than income. It is stacked on top of your income for the year: the part inside the basic rate band is taxed at 18%, the rest at 24%. The first GBP 3,000 of gains each year is exempt.",
           "meta": {
             "source": "https://www.gov.uk/capital-gains-tax/allowances",
             "source_title": "GOV.UK — Capital Gains Tax allowances (annual exempt amount GBP 3,000)",
             "last_verified": "2026-10-12",
-            "note": "The GBP 3,000 annual exempt amount is ignored (worth at most GBP 720). ISA and pension wrappers not modelled. Whole gain realised in one year."
+            "note": "The GBP 3,000 annual exempt amount is ignored (worth at most GBP 720). ISA and pension wrappers not modelled. Whole gain realised in one year. Reporting-fund status confirmed on HMRC's list (https://www.gov.uk/government/publications/offshore-funds-list-of-reporting-funds, Nov 2026): VOO from 1 Jan 2011, QQQ from 1 Oct 2024. QQQ units bought before 1 Oct 2024 would have the pre-entry part taxed as an offshore income gain at income tax rates (not modelled)."
           }
         }
       ]

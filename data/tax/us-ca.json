@@ -2,7 +2,7 @@
   "country": "us-ca",
   "currency": "USD",
   "tax_year": "2026",
-  "jurisdiction_note": "USA (California) — federal + California state, City of Los Angeles property. US resident individual filing as single, living in the City of Los Angeles: federal income tax plus California personal income tax; property rules use Proposition 13 property tax and Los Angeles County / City of Los Angeles documentary transfer taxes including Measure ULA.",
+  "jurisdiction_note": "USA (California) — federal + California state, City of Los Angeles property. US resident individual filing as single, living in the City of Los Angeles: federal income tax plus California personal income tax; property rules use Proposition 13 property tax and Los Angeles County / City of Los Angeles documentary transfer taxes including Measure ULA. Equities are modelled as US-listed ETFs VOO and QQQ; their dividends are treated as qualified.",
   "meta": {
     "source": "https://www.ftb.ca.gov/forms/2025/2025-540-tax-rate-schedules.pdf",
     "source_title": "FTB 2025 Form 540 Tax Rate Schedules (Schedule X, single) and IRS Rev. Proc. 2025-32 (federal 2026)",

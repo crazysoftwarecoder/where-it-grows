@@ -33,7 +33,7 @@ export function renderHero(host: HTMLElement, ledgers: Ledger[], state: AppState
   const best = rows[0]!;
   const worst = rows[rows.length - 1]!;
   const heaviest = [...rows].sort((a, b) => b.totalsUsd.taxes.all - a.totalsUsd.taxes.all)[0]!;
-  const what = kind === 'portfolio' ? `${state.alloc}/${100 - state.alloc} portfolio` : kind === 'equities' ? 'equity index portfolio' : 'investment property';
+  const what = kind === 'portfolio' ? `${state.alloc}/${100 - state.alloc} portfolio` : kind === 'equities' ? 'US index ETF portfolio (VOO/QQQ)' : 'investment property';
 
   if (!built || built.host !== host) {
     const p = {
