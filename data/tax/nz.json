@@ -2,7 +2,7 @@
   "country": "nz",
   "currency": "NZD",
   "tax_year": "2025-26",
-  "jurisdiction_note": "New Zealand tax resident individual (1 April 2025 to 31 March 2026 rates). Property rules use Auckland for council rates. NZ has no general capital gains tax and no stamp duty; the only exit tax modelled is the 2-year bright-line test on residential property.",
+  "jurisdiction_note": "New Zealand tax resident individual (1 April 2025 to 31 March 2026 rates). Equities are modelled as US-listed index ETFs (VOO, QQQ), which fall under the foreign investment fund (FIF) rules once total cost exceeds NZD 50,000. Property rules use Auckland for council rates. NZ has no general capital gains tax and no stamp duty; the only exit tax modelled is the 2-year bright-line test on residential property.",
   "meta": {
     "source": "https://www.ird.govt.nz/income-tax/income-tax-for-individuals/tax-codes-and-tax-rates-for-individuals/tax-rates-for-individuals",
     "source_title": "Inland Revenue (IRD) — Tax rates for individuals",
@@ -70,7 +70,7 @@
             "type": "flat",
             "rate": 0.001
           },
-          "plain_english": "New Zealand has no stamp duty or transaction tax on buying shares or index funds. A typical online broker charges around 0.1% to buy, which we treat as a cost rather than a tax.",
+          "plain_english": "New Zealand has no stamp duty or transaction tax on buying shares or ETFs. A typical online broker charges around 0.1% to buy US-listed ETFs such as VOO or QQQ, which we treat as a cost rather than a tax.",
           "meta": {
             "source": "https://www.nzx.com/services/nzx-participants",
             "source_title": "NZX — Trading participants (brokerage is set by the broker; 0.1% assumed)",
@@ -81,11 +81,11 @@
       ],
       "growth": [
         {
-          "id": "dividend_tax_imputed",
-          "label": "Income tax on dividends (with imputation credits)",
+          "id": "fif_fair_dividend_rate",
+          "label": "FIF income tax on US ETFs (fair dividend rate, 5%)",
           "stage": "growth",
           "category": "tax",
-          "base": "income",
+          "base": "value",
           "kind": {
             "type": "schedule",
             "schedule": {
@@ -94,14 +94,14 @@
             "stack_on_other_income": true
           },
           "modifiers": {
-            "imputation_credit_rate": 0.28
+            "taxable_fraction": 0.05
           },
-          "plain_english": "Dividends are added to your other income and taxed at your marginal rate. Dividends from NZ companies usually carry imputation credits for the 28% company tax already paid, which are subtracted from your bill. For an index fund we assume about 70% of dividends carry credits.",
+          "plain_english": "US-listed ETFs such as VOO and QQQ are foreign investment funds. Once they cost more than NZD 50,000 in total, each year you are taxed as if you earned 5% of their value on 1 April, at your marginal rate, whatever the fund actually paid or gained. The real dividends are not taxed again, and the 15% US tax withheld from them is credited against this bill, so it does not add to the total.",
           "meta": {
-            "source": "https://www.ird.govt.nz/pages/campaigns/income-tax/investment-income/dividends",
-            "source_title": "IRD — Dividends (worked example: NZD 100 dividend = NZD 72 cash + NZD 28 imputation credits; 33% RWT reduced by credits)",
-            "last_verified": "2026-10-12",
-            "note": "Simplifications: (1) In NZ, excess imputation credits are NOT refunded, they are carried forward (Taxation (Base Maintenance and Miscellaneous Provisions) Act 2005); this engine refunds them, which overstates the benefit for the low income band where the 17.5%/30% marginal rate is below 28%. (2) Imputed fraction defaults to assumptions.equities.franked_fraction (0.7). (3) A PIE fund would instead cap tax at the 28% prescribed investor rate; not modelled. (4) The FIF regime for foreign shares is not applied because NZ and most ASX-listed Australian shares are exempt from it."
+            "source": "https://www.ird.govt.nz/-/media/project/ir/home/documents/forms-and-guides/ir400---ir499/ir461/ir461.pdf",
+            "source_title": "IRD — Guide to foreign investment funds IR461 (April 2026): FDR taxes 5% of opening market value; dividends and capital gains not taxed separately; FTC limited to NZ tax on the FIF income",
+            "last_verified": "2026-11-26",
+            "note": "Simplifications: (1) The NZD 50,000 de minimis is not tested; at the default USD 100,000 (about NZD 178,000) it is exceeded. (2) US dividend withholding is 15% under Article 10 of the US-NZ treaty (https://www.irs.gov/pub/irs-trty/newzld.pdf, W-8BEN on file). It is not shown separately because the credit (subpart LJ) fully absorbs it while 5% x marginal rate exceeds 15% x yield, true for any yield below 3.5%. (3) Individuals may use the comparative value method in a year when it gives less (total return below 5%); with the default 9% return FDR is lower, so CV is not modelled. (4) Quick-sale adjustment in the sale year not modelled. (5) US estate tax on US-situs assets above USD 60,000 at death (no US-NZ estate treaty) is out of scope."
           }
         }
       ],
